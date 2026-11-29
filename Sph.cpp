@@ -163,6 +163,7 @@ void DataManager::coolDataToGPU(const CkCallback& cb) {
     h_Cool.UV = d_Uvspectrum;
     cudaChk(cudaMemcpy(d_Uvspectrum, Cool->UV, sizeof(UVSPECTRUM)*nUV, cudaMemcpyHostToDevice));
 
+#if defined(COOLING_METAL) || defined(COOLING_MOLECULARH)
     int nz = h_Cool.nzMetalTable;
     int nnH = h_Cool.nnHMetalTable;
     int nt = h_Cool.nTMetalTable;
@@ -189,6 +190,11 @@ void DataManager::coolDataToGPU(const CkCallback& cb) {
 
     free(coolBuf);
     free(heatBuf);
+#else
+    // No metal cooling tables in this cooling module
+    d_MetalCoolln = NULL;
+    d_MetalHeatln = NULL;
+#endif
     cudaChk(cudaMalloc(&d_Cool, sizeof(COOL)));
     cudaChk(cudaMemcpy(d_Cool, &h_Cool, sizeof(COOL), cudaMemcpyHostToDevice));
     contribute(cb);

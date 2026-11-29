@@ -46,6 +46,7 @@ void PECool::finish(TreePiece *treePiece) {
     // Deep copy each IntegratorContext
     for (int i = 0; i < numParts; i++) {
         coolData[i].IntegratorContext = &d_Stiff[i];
+        coolData[i].cl = d_Cool;
 
         stiff[i].ymin = &d_ymin[i*nv];
         stiff[i].y0 = &d_y0[i*nv];

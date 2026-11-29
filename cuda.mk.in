@@ -50,6 +50,12 @@ ifeq (-DCOOLING_METAL,@FLAG_COOLING@)
 	cuda_defines += -DCUDACOOL
 endif
 
+ifeq (-DCOOLING_COSMO,@FLAG_COOLING@)
+	cuda_srcs += $(source_dir)/cooling_cosmo.cu
+	use_dc_flag := -dc
+	cuda_defines += -DCUDACOOL
+endif
+
 cuda_libs     := @CUDA_LIBS@
 cuda_ldflags  += -L@CUDA_DIR@/lib64
 cuda_objs     := $(patsubst %.cu,%.o,$(subst $(source_dir),$(build_dir),$(cuda_srcs)))
