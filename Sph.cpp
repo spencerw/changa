@@ -341,7 +341,7 @@ DataManager::CoolingSetTime(double z, // redshift
 #ifdef CUDACOOL
     // Cool was already copied to GPU memory
     // Update the fields device memory with a single kernel thread
-    CudaCoolSetTime(d_Cool, dTime, z, this->streams[0]);
+    CudaCoolSetTime(d_Cool, dTime, z, stream);
 #endif
 #endif // COOLING_NONE
 

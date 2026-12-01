@@ -176,10 +176,6 @@ protected:
   // Total number of active gas particles on this node
   int numActiveGasParts;
 #endif
-
-	int numStreams;
-	cudaStream_t *streams;
-
 	cudaStream_t stream; // For data transfers and local tree walk
 
 #endif
@@ -320,11 +316,6 @@ public:
 	    cudaFree(d_MetalHeatln);
 	    cudaFree(d_Cool);
 #endif
-
-            for (int i = 0; i < numStreams; i++) {
-                cudaStreamDestroy(streams[i]);
-	    }
-	    delete[] streams;
 	    cudaStreamDestroy(stream);
 #endif
 
