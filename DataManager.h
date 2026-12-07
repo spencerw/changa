@@ -310,11 +310,12 @@ public:
 
 #ifdef CUDA
 #ifdef CUDACOOL
-	    cudaFree(d_Rates_T);
-	    cudaFree(d_Uvspectrum);
-	    cudaFree(d_MetalCoolln);
-	    cudaFree(d_MetalHeatln);
-	    cudaFree(d_Cool);
+            const char* funcTag = "~DataManager";
+	    gpuFree(d_Rates_T, nullptr, funcTag);
+	    gpuFree(d_Uvspectrum, nullptr, funcTag);
+	    gpuFree(d_MetalCoolln, nullptr, funcTag);
+	    gpuFree(d_MetalHeatln, nullptr, funcTag);
+	    gpuFree(d_Cool, nullptr, funcTag);
 #endif
 	    cudaStreamDestroy(stream);
 #endif

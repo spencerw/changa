@@ -154,12 +154,13 @@ void DataManager::coolDataToGPU(const CkCallback& cb) {
     COOL h_Cool;
     h_Cool = *Cool;
 
-    cudaChk(cudaMalloc(&d_Rates_T, h_Cool.nTable * sizeof(RATES_T) * TABLEFACTOR));
+    const char *funcTag = "DataManager::coolDataToGPU";
+    cudaChk(gpuMalloc(&d_Rates_T, h_Cool.nTable * sizeof(RATES_T) * TABLEFACTOR, nullptr, funcTag));
     cudaChk(cudaMemcpy(d_Rates_T, Cool->RT, h_Cool.nTable * sizeof(RATES_T) * TABLEFACTOR, cudaMemcpyHostToDevice));
     h_Cool.RT = d_Rates_T;
 
     int nUV = h_Cool.nUV;
-    cudaChk(cudaMalloc(&d_Uvspectrum, sizeof(UVSPECTRUM)*nUV));
+    cudaChk(gpuMalloc(&d_Uvspectrum, sizeof(UVSPECTRUM)*nUV, nullptr, funcTag));
     h_Cool.UV = d_Uvspectrum;
     cudaChk(cudaMemcpy(d_Uvspectrum, Cool->UV, sizeof(UVSPECTRUM)*nUV, cudaMemcpyHostToDevice));
 
@@ -180,8 +181,8 @@ void DataManager::coolDataToGPU(const CkCallback& cb) {
 	    }
     }
 
-    cudaChk(cudaMalloc(&d_MetalCoolln, tableSize));
-    cudaChk(cudaMalloc(&d_MetalHeatln, tableSize));
+    cudaChk(gpuMalloc(&d_MetalCoolln, tableSize, nullptr, funcTag));
+    cudaChk(gpuMalloc(&d_MetalHeatln, tableSize, nullptr, funcTag));
     cudaChk(cudaMemcpy(d_MetalCoolln, coolBuf, tableSize, cudaMemcpyHostToDevice));
     cudaChk(cudaMemcpy(d_MetalHeatln, heatBuf, tableSize, cudaMemcpyHostToDevice));
 
@@ -195,7 +196,7 @@ void DataManager::coolDataToGPU(const CkCallback& cb) {
     d_MetalCoolln = NULL;
     d_MetalHeatln = NULL;
 #endif
-    cudaChk(cudaMalloc(&d_Cool, sizeof(COOL)));
+    cudaChk(gpuMalloc(&d_Cool, sizeof(COOL), nullptr, funcTag));
     cudaChk(cudaMemcpy(d_Cool, &h_Cool, sizeof(COOL), cudaMemcpyHostToDevice));
     contribute(cb);
 }
