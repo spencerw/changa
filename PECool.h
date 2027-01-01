@@ -18,8 +18,8 @@ class PECool : public CBase_PECool
 {
   /// TreePieces on this PE
   CkVec<TreePiece*> vtpLocal;
-  /// Count of TreePieces with particles on this PE
-  NonEmptyGasTreePieceCounter cTreePieces;
+  /// Count of all TreePieces on this PE; each calls finish() once per step
+  LocalTreePieceCounter cTreePieces;
 
   /// Counter to ensure all TreePieces have finished
   /// before clearing PE-level data

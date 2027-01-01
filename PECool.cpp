@@ -16,8 +16,12 @@ static inline size_t stagingAlign(size_t n) {
 void PECool::finish(TreePiece *treePiece) {
     vtpLocal.push_back(treePiece);
 
-    // On first call, find the total number of active pieces on this PE.
-    // The charm++ location manager gives us this count in cTreePieces
+    // On first call, find the total number of pieces on this PE.
+    // The charm++ location manager gives us this count in cTreePieces.
+    // Every TreePiece calls finish(), including those without active
+    // gas, so all of them must be counted: otherwise the solve is
+    // launched early, then again for each later arrival, leaking the
+    // device buffers of every launch but the last.
     if(vtpLocal.size() == 1) {
         CkLocMgr *locMgr = treeProxy.ckLocMgr();
         locMgr->iterate(cTreePieces);
@@ -26,6 +30,7 @@ void PECool::finish(TreePiece *treePiece) {
     // check if we have everyone
     if(vtpLocal.size() < cTreePieces.count)
         return;
+    CkAssert(vtpLocal.size() == cTreePieces.count);
 
     // PE with no particles
     if (coolData.empty()) {

@@ -3214,14 +3214,11 @@ void NonEmptyTreePieceCounter::reset() {
 }
 
 #ifdef CUDACOOL
-void NonEmptyGasTreePieceCounter::addLocation(CkLocation &loc){
-  const int *indexData = loc.getIndex().data();
-  TreePiece *tp = treeProxy[indexData[0]].ckLocal();
-  int np = tp->getNumActiveGasParticles();
-  if(np > 0) count++;
+void LocalTreePieceCounter::addLocation(CkLocation &loc){
+  count++;
 }
 
-void NonEmptyGasTreePieceCounter::reset() {
+void LocalTreePieceCounter::reset() {
   count = 0;
 }
 #endif
