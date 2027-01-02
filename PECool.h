@@ -63,7 +63,10 @@ public:
   PECool() { finishCb=nullptr; treePiecesDone=0;
       h_staging=nullptr; h_coolData=nullptr; h_yInt=nullptr;
       cudaStreamCreate(&stream); }
-  PECool(CkMigrateMessage *m) : CBase_PECool(m) {}
+  PECool(CkMigrateMessage *m) : CBase_PECool(m) {
+      finishCb=nullptr; treePiecesDone=0;
+      h_staging=nullptr; h_coolData=nullptr; h_yInt=nullptr;
+      cudaStreamCreate(&stream); }
   ~PECool() { cudaStreamDestroy(stream); }
   void pup(PUP::er &p) {}
 
