@@ -18,8 +18,8 @@ class PECool : public CBase_PECool
 {
   /// TreePieces on this PE
   CkVec<TreePiece*> vtpLocal;
-  /// Count of TreePieces with particles on this PE
-  NonEmptyGasTreePieceCounter cTreePieces;
+  /// Count of all TreePieces on this PE; each calls finish() once per step
+  LocalTreePieceCounter cTreePieces;
 
   /// Counter to ensure all TreePieces have finished
   /// before clearing PE-level data
@@ -63,7 +63,10 @@ public:
   PECool() { finishCb=nullptr; treePiecesDone=0;
       h_staging=nullptr; h_coolData=nullptr; h_yInt=nullptr;
       cudaStreamCreate(&stream); }
-  PECool(CkMigrateMessage *m) : CBase_PECool(m) {}
+  PECool(CkMigrateMessage *m) : CBase_PECool(m) {
+      finishCb=nullptr; treePiecesDone=0;
+      h_staging=nullptr; h_coolData=nullptr; h_yInt=nullptr;
+      cudaStreamCreate(&stream); }
   ~PECool() { cudaStreamDestroy(stream); }
   void pup(PUP::er &p) {}
 

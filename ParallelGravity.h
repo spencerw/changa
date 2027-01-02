@@ -2082,10 +2082,12 @@ class NonEmptyTreePieceCounter : public CkLocIterator {
 };
 
 #ifdef CUDACOOL
-/// @brief Used to count treepieces with active gas particles on the local processor.
-class NonEmptyGasTreePieceCounter : public CkLocIterator {
+/// @brief Used to count all treepieces on the local processor.
+/// PECool uses it to know when every TreePiece has called finish():
+/// updateuDot() is broadcast to all of them, with or without active gas.
+class LocalTreePieceCounter : public CkLocIterator {
   public:
-    NonEmptyGasTreePieceCounter() { reset(); }
+    LocalTreePieceCounter() { reset(); }
     void addLocation(CkLocation &loc);
     void reset();
 
